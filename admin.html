@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Área da loja · Agropecuária RN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff7ee;--card:#fff;--ink:#2b1a10;--mut:#7a6252;--o:#e8622c;--o2:#c94a18;--line:#f1dcc8;--ok:#1f9d55;--red:#d62f2f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;margin:0;line-height:1.1}
+button,input,select,textarea{font:inherit;font-size:16px}
+:focus-visible{outline:3px solid #ffc94d;outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:0 18px;border-radius:14px;border:0;font-weight:800;cursor:pointer;text-decoration:none;background:var(--o);color:#fff}
+.btn:hover{background:var(--o2)}
+.btn.sec{background:#fff;color:var(--ink);border:2px solid var(--line)}
+.btn.sec:hover{border-color:var(--o)}
+.btn.red{background:#fff;color:var(--red);border:2px solid #f3c5c5}
+.btn:disabled{opacity:.6;cursor:wait}
+input,select,textarea{width:100%;min-height:46px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);padding:8px 12px}
+input:focus,select:focus,textarea:focus{border-color:var(--o);outline:none}
+label{display:grid;gap:4px;font-weight:700;font-size:14px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+.msg{padding:10px 14px;border-radius:12px;font-weight:700;margin:0}
+.msg.err{background:#fde3e3;color:#8b1c1c}.msg.ok{background:#dff5e8;color:#11623a}
+[hidden]{display:none!important}
+
+/* login */
+.login{min-height:100vh;display:grid;place-items:center;padding:20px;background:var(--o)}
+.lbox{background:#fff;border-radius:28px;padding:28px;width:min(400px,100%);display:grid;gap:14px;box-shadow:0 30px 60px -30px #0008}
+.lbox img{width:84px;height:84px;border-radius:50%;margin:0 auto}
+.lbox h1{text-align:center;font-size:30px}
+.lbox p{margin:0;text-align:center;color:var(--mut)}
+.link{background:none;border:0;color:var(--o2);font-weight:800;cursor:pointer;text-decoration:underline;min-height:44px}
+
+/* app */
+header{background:var(--o);color:#fff;position:sticky;top:0;z-index:10}
+header .wrap{display:flex;align-items:center;gap:12px;min-height:66px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+header img{width:44px;height:44px;border-radius:50%;border:2px solid #fff}
+header h1{font-size:22px}
+header small{display:block;font-family:Nunito;font-weight:700;opacity:.85;font-size:13px}
+header .sp{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+header .btn.sec{background:#ffffff22;color:#fff;border-color:#ffffff55}
+main{padding:20px 0 60px;display:grid;gap:18px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px}
+.cfg{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end}
+.cfg p{grid-column:1/-1;margin:0;color:var(--mut);font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}
+.stat b{display:block;font-family:"Baloo 2";font-size:30px;line-height:1;color:var(--o2)}
+.stat span{color:var(--mut);font-size:14px;font-weight:700}
+.tools{display:grid;grid-template-columns:minmax(0,1fr) 200px auto;gap:10px}
+.list{display:grid;gap:10px}
+.row{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:12px;align-items:center}
+.row.off{opacity:.55}
+.th{width:72px;height:72px;border-radius:14px;background:#fde9d6;display:grid;place-items:center;overflow:hidden;font-family:"Baloo 2";font-weight:800;color:var(--o2);font-size:28px}
+.th img{width:100%;height:100%;object-fit:cover}
+.row h3{font-size:18px;font-family:Nunito;font-weight:800}
+.row .meta{color:var(--mut);font-size:14px}
+.pr{font-weight:800}.pr s{color:var(--mut);font-weight:600;margin-right:6px}.pr .of{color:var(--red)}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.pill{font-size:12px;font-weight:800;padding:2px 9px;border-radius:999px;background:#fde9d6;color:var(--o2)}
+.pill.red{background:#fde3e3;color:var(--red)}.pill.gray{background:#eee;color:#555}
+.ra{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+.tg{min-height:40px;padding:0 12px;border-radius:12px;border:2px solid var(--line);background:#fff;font-weight:800;font-size:14px;cursor:pointer;color:var(--ink)}
+.tg.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+@media(max-width:720px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.tools{grid-template-columns:1fr 1fr}.tools .btn{grid-column:1/-1}.row{grid-template-columns:60px minmax(0,1fr)}.th{width:60px;height:60px}.ra{grid-column:1/-1;justify-content:stretch}.ra>*{flex:1}}
+
+/* modal */
+.shade{position:fixed;inset:0;background:#0009;z-index:30;display:grid;place-items:center;padding:12px}
+.modal{background:#fff;border-radius:24px;width:min(640px,100%);max-height:94vh;overflow:auto;padding:20px;display:grid;gap:14px}
+.modal .top{display:flex;justify-content:space-between;align-items:center}
+.x{width:44px;height:44px;border-radius:50%;border:0;background:var(--bg);font-size:22px;cursor:pointer}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.foto{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;align-items:center}
+.foto .th{width:120px;height:120px}
+.checks{display:flex;flex-wrap:wrap;gap:16px}
+.checks label{display:flex;align-items:center;gap:8px;font-size:16px}
+.checks input{width:22px;height:22px;min-height:0}
+.hint{color:var(--mut);font-size:13px;font-weight:600}
+.mfoot{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+@media(max-width:560px){.g2{grid-template-columns:1fr}.foto{grid-template-columns:90px minmax(0,1fr)}.foto .th{width:90px;height:90px}}
+</style>
+</head>
+<body>
+
+<section class="login" id="vLogin">
+  <form class="lbox" id="fLogin">
+    <img src="img/logo.jpg" alt="Agropecuária RN">
+    <h1>Área da loja</h1>
+    <p>Entre para editar produtos, preços e ofertas.</p>
+    <label>E-mail<input id="email" type="email" autocomplete="username" required></label>
+    <label>Senha<input id="senha" type="password" autocomplete="current-password" required></label>
+    <p class="msg err" id="lErr" hidden></p>
+    <button class="btn" id="bEntrar">Entrar</button>
+    <button type="button" class="link" id="bEsqueci">Esqueci minha senha</button>
+  </form>
+  <form class="lbox" id="fNova" hidden>
+    <img src="img/logo.jpg" alt="">
+    <h1>Nova senha</h1>
+    <label>Nova senha<input id="nova" type="password" autocomplete="new-password" minlength="8" required></label>
+    <p class="msg err" id="nErr" hidden></p>
+    <button class="btn">Salvar senha</button>
+  </form>
+</section>
+
+<div id="vApp" hidden>
+  <header>
+    <div class="wrap">
+      <img src="img/logo.jpg" alt="">
+      <div><h1 id="lojaNome">Agropecuária RN</h1><small id="userEmail"></small></div>
+      <div class="sp"><a class="btn sec" href="./" target="_blank" rel="noopener">Ver site</a><button class="btn sec" id="bSair">Sair</button></div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="stats" id="stats"></div>
+    <div class="panel">
+      <form class="cfg" id="fCfg">
+        <label>WhatsApp da loja (com DDD)<input id="cfgWa" inputmode="tel" placeholder="(48) 99999-9999"></label>
+        <button class="btn">Salvar</button>
+        <p>Com o número preenchido, cada produto já abre o WhatsApp com o pedido escrito. Sem número, o site usa o link da bio.</p>
+      </form>
+    </div>
+    <div class="tools">
+      <input id="busca" type="search" placeholder="Buscar produto…" aria-label="Buscar produto">
+      <select id="fCat" aria-label="Filtrar categoria"><option value="">Todas as categorias</option></select>
+      <button class="btn" id="bNovo">+ Novo produto</button>
+    </div>
+    <div class="list" id="list"></div>
+  </main>
+</div>
+
+<div class="shade" id="mShade" hidden>
+  <form class="modal" id="fProd">
+    <div class="top"><h2 id="mTitulo">Produto</h2><button type="button" class="x" id="mFechar" aria-label="Fechar">×</button></div>
+    <div class="foto">
+      <div class="th" id="fPrev"></div>
+      <div style="display:grid;gap:8px">
+        <label>Foto<input id="fFoto" type="file" accept="image/*"></label>
+        <button type="button" class="link" id="fTiraFoto" style="justify-self:start">Remover foto</button>
+      </div>
+    </div>
+    <label>Nome<input id="pNome" required></label>
+    <div class="g2">
+      <label>Embalagem / detalhe<input id="pDesc" placeholder="Ex.: Frango · 15 kg"></label>
+      <label>Marca<input id="pMarca" placeholder="Ex.: PremieR"></label>
+    </div>
+    <div class="g2">
+      <label>Categoria<select id="pCat"></select></label>
+      <label>Selo (opcional)<input id="pSelo" placeholder="Ex.: Mais vendido"></label>
+    </div>
+    <div class="g2">
+      <label>Preço (R$)<input id="pPreco" inputmode="decimal" placeholder="Vazio = Consulte o valor"></label>
+      <label>Preço de oferta (R$)<input id="pOferta" inputmode="decimal" placeholder="Vazio = sem oferta"></label>
+    </div>
+    <p class="hint">Com preço e preço de oferta preenchidos, o site mostra "de / por" e o selo Oferta.</p>
+    <label>Ordem no site<input id="pOrdem" type="number" inputmode="numeric" value="0"></label>
+    <div class="checks">
+      <label><input id="pEsg" type="checkbox"> Esgotado</label>
+      <label><input id="pAtivo" type="checkbox" checked> Aparece no site</label>
+    </div>
+    <p class="msg err" id="pErr" hidden></p>
+    <div class="mfoot">
+      <button type="button" class="btn red" id="bExcluir">Excluir</button>
+      <button class="btn" id="bSalvar">Salvar produto</button>
+    </div>
+  </form>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
+<script src="js/config.js"></script>
+<script>
+{
+const C=window.RN_CONFIG, CATS=window.RN_CATS;
+const sb=supabase.createClient(C.url,C.key);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const brl=v=>Number(v).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const num=s=>{s=String(s||"").trim().replace(/[R$\s]/g,"");if(!s)return null;if(s.includes(","))s=s.replace(/\./g,"").replace(",",".");const n=Number(s);return isFinite(n)?Math.round(n*100)/100:NaN};
+const fmt=v=>v==null?"":Number(v).toFixed(2).replace(".",",");
+const catN=id=>(CATS.find(c=>c.id===id)||{n:id}).n;
+const norm=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+const show=(el,txt,ok)=>{el.textContent=txt;el.className="msg "+(ok?"ok":"err");el.hidden=!txt};
+
+let P=[],edit=null,fotoNova=null,fotoUrl=null;
+
+CATS.forEach(c=>{$("fCat").add(new Option(c.n,c.id));$("pCat").add(new Option(c.n,c.id))});
+
+/* ---------- login ---------- */
+$("fLogin").addEventListener("submit",async e=>{
+  e.preventDefault();$("bEntrar").disabled=true;show($("lErr"),"");
+  const {error}=await sb.auth.signInWithPassword({email:$("email").value.trim(),password:$("senha").value});
+  $("bEntrar").disabled=false;
+  if(error)show($("lErr"),"E-mail ou senha incorretos.");
+});
+$("bEsqueci").addEventListener("click",async()=>{
+  const email=$("email").value.trim();
+  if(!email)return show($("lErr"),"Digite seu e-mail acima e toque de novo em Esqueci minha senha.");
+  const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.href.split("#")[0]});
+  show($("lErr"),error?"Não foi possível enviar agora. Tente mais tarde.":"Se o e-mail estiver cadastrado, enviamos um link para criar nova senha.",!error);
+});
+$("fNova").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const {error}=await sb.auth.updateUser({password:$("nova").value});
+  if(error)return show($("nErr"),"Não foi possível salvar: "+error.message);
+  $("fNova").hidden=true;$("fLogin").hidden=false;history.replaceState(null,"",location.pathname);
+  const {data}=await sb.auth.getSession();if(data.session)entrar(data.session);
+});
+$("bSair").addEventListener("click",()=>sb.auth.signOut());
+
+sb.auth.onAuthStateChange((ev,session)=>{
+  if(ev==="PASSWORD_RECOVERY"){$("vLogin").hidden=false;$("vApp").hidden=true;$("fLogin").hidden=true;$("fNova").hidden=false;return}
+  if(session&&!$("fNova").hidden)return;
+  if(session)setTimeout(()=>entrar(session),0);
+  else{$("vApp").hidden=true;$("vLogin").hidden=false}
+});
+
+async function entrar(session){
+  const {data,error}=await sb.from("loja_admins").select("loja_id").eq("loja_id",C.loja).maybeSingle();
+  if(error||!data){show($("lErr"),"Este usuário não tem acesso a esta loja. Fale com o suporte.");await sb.auth.signOut();return}
+  $("userEmail").textContent=session.user.email;
+  $("vLogin").hidden=true;$("vApp").hidden=false;
+  const l=await sb.from("lojas").select("nome,whatsapp").eq("id",C.loja).single();
+  if(l.data){$("lojaNome").textContent=l.data.nome;$("cfgWa").value=l.data.whatsapp?l.data.whatsapp.replace(/^55/,""):""}
+  carregar();
+}
+
+/* ---------- loja ---------- */
+$("fCfg").addEventListener("submit",async e=>{
+  e.preventDefault();
+  let d=$("cfgWa").value.replace(/\D/g,"");
+  if(d&&d.length<10)return alert("Número incompleto. Use DDD + número.");
+  if(d&&!d.startsWith("55"))d="55"+d;
+  const {error}=await sb.from("lojas").update({whatsapp:d||null}).eq("id",C.loja);
+  alert(error?"Erro ao salvar: "+error.message:"WhatsApp salvo!");
+});
+
+/* ---------- produtos ---------- */
+async function carregar(){
+  $("list").innerHTML=`<p class="hint">Carregando…</p>`;
+  const {data,error}=await sb.from("produtos").select("*").eq("loja_id",C.loja).order("ordem").order("nome");
+  if(error){$("list").innerHTML=`<p class="msg err">Erro ao carregar: ${esc(error.message)}</p>`;return}
+  P=data;render();
+}
+function render(){
+  const q=norm($("busca").value),c=$("fCat").value;
+  const L=P.filter(p=>(!c||p.categoria===c)&&(!q||norm(p.nome+" "+p.marca+" "+p.descricao).includes(q)));
+  const st=[[P.filter(p=>p.ativo).length,"no site"],[P.filter(p=>p.preco_oferta!=null).length,"em oferta"],[P.filter(p=>p.esgotado).length,"esgotados"],[P.filter(p=>p.preco==null&&p.preco_oferta==null).length,"sem preço"]];
+  $("stats").innerHTML=st.map(([n,t])=>`<div class="stat"><b>${n}</b><span>${t}</span></div>`).join("");
+  $("list").innerHTML=L.length?L.map(p=>{
+    const pr=p.preco_oferta!=null?`${p.preco!=null?`<s>${brl(p.preco)}</s>`:""}<span class="of">${brl(p.preco_oferta)}</span>`:p.preco!=null?brl(p.preco):`<span class="meta">Consulte o valor</span>`;
+    return `<div class="row${p.ativo?"":" off"}">
+      <div class="th">${p.foto_url?`<img src="${esc(p.foto_url)}" alt="">`:esc((p.nome||"?")[0])}</div>
+      <div><h3>${esc(p.nome)}</h3><div class="meta">${esc(p.descricao)}${p.marca?" · "+esc(p.marca):""} · ${esc(catN(p.categoria))}</div>
+        <div class="pr">${pr}</div>
+        <div class="pills">${p.preco_oferta!=null?`<span class="pill red">Oferta</span>`:""}${p.selo?`<span class="pill">${esc(p.selo)}</span>`:""}${p.esgotado?`<span class="pill gray">Esgotado</span>`:""}${p.ativo?"":`<span class="pill gray">Oculto</span>`}</div></div>
+      <div class="ra">
+        <button class="tg${p.esgotado?" on":""}" data-tg="esgotado" data-id="${p.id}">${p.esgotado?"Esgotado":"Em estoque"}</button>
+        <button class="tg${p.ativo?"":" on"}" data-tg="ativo" data-id="${p.id}">${p.ativo?"Visível":"Oculto"}</button>
+        <button class="btn sec" data-ed="${p.id}">Editar</button>
+      </div></div>`}).join(""):`<p class="hint">Nenhum produto encontrado.</p>`;
+}
+$("busca").addEventListener("input",render);$("fCat").addEventListener("change",render);
+$("list").addEventListener("click",async e=>{
+  const t=e.target.closest("[data-tg]");
+  if(t){const p=P.find(x=>x.id==t.dataset.id),k=t.dataset.tg,v=!p[k];t.disabled=true;
+    const {error}=await sb.from("produtos").update({[k]:v}).eq("id",p.id);
+    if(error)alert("Erro: "+error.message);else p[k]=v;render();return}
+  const ed=e.target.closest("[data-ed]");if(ed)abrir(P.find(x=>x.id==ed.dataset.ed));
+});
+
+/* ---------- modal ---------- */
+function prev(){$("fPrev").innerHTML=fotoNova?`<img src="${URL.createObjectURL(fotoNova)}" alt="">`:fotoUrl?`<img src="${esc(fotoUrl)}" alt="">`:"Sem foto";$("fTiraFoto").hidden=!(fotoNova||fotoUrl)}
+function abrir(p){
+  edit=p||null;fotoNova=null;fotoUrl=p?.foto_url||null;$("fFoto").value="";show($("pErr"),"");
+  $("mTitulo").textContent=p?"Editar produto":"Novo produto";
+  $("pNome").value=p?.nome||"";$("pDesc").value=p?.descricao||"";$("pMarca").value=p?.marca||"";
+  $("pCat").value=p?.categoria||$("fCat").value||CATS[0].id;$("pSelo").value=p?.selo||"";
+  $("pPreco").value=fmt(p?.preco);$("pOferta").value=fmt(p?.preco_oferta);
+  $("pOrdem").value=p?.ordem??(P.reduce((m,x)=>Math.max(m,x.ordem||0),0)+1);
+  $("pEsg").checked=!!p?.esgotado;$("pAtivo").checked=p?p.ativo:true;
+  $("bExcluir").hidden=!p;prev();$("mShade").hidden=false;$("pNome").focus();
+}
+const fechar=()=>{$("mShade").hidden=true};
+$("mFechar").addEventListener("click",fechar);
+$("mShade").addEventListener("click",e=>{if(e.target===$("mShade"))fechar()});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("mShade").hidden)fechar()});
+$("fFoto").addEventListener("change",()=>{fotoNova=$("fFoto").files[0]||null;prev()});
+$("fTiraFoto").addEventListener("click",()=>{fotoNova=null;fotoUrl=null;$("fFoto").value="";prev()});
+
+async function comprimir(file){
+  const img=await createImageBitmap(file),max=900,s=Math.min(1,max/Math.max(img.width,img.height));
+  const cv=document.createElement("canvas");cv.width=Math.round(img.width*s);cv.height=Math.round(img.height*s);
+  cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);
+  return await new Promise(r=>cv.toBlob(r,"image/webp",.82));
+}
+
+$("fProd").addEventListener("submit",async e=>{
+  e.preventDefault();show($("pErr"),"");
+  const preco=num($("pPreco").value),oferta=num($("pOferta").value);
+  if(Number.isNaN(preco)||Number.isNaN(oferta))return show($("pErr"),"Preço inválido. Use por exemplo 129,90");
+  if(oferta!=null&&preco!=null&&oferta>=preco)return show($("pErr"),"O preço de oferta precisa ser menor que o preço normal.");
+  $("bSalvar").disabled=true;$("bSalvar").textContent="Salvando…";
+  try{
+    let foto=fotoUrl;
+    if(fotoNova){
+      const blob=await comprimir(fotoNova),path=`${C.loja}/${Date.now()}-${Math.random().toString(36).slice(2,8)}.webp`;
+      const up=await sb.storage.from("produtos").upload(path,blob,{contentType:"image/webp",cacheControl:"31536000"});
+      if(up.error)throw up.error;
+      foto=sb.storage.from("produtos").getPublicUrl(path).data.publicUrl;
+    }
+    const row={loja_id:C.loja,nome:$("pNome").value.trim(),descricao:$("pDesc").value.trim()||null,marca:$("pMarca").value.trim()||null,
+      categoria:$("pCat").value,selo:$("pSelo").value.trim()||null,preco,preco_oferta:oferta,foto_url:foto||null,
+      ordem:parseInt($("pOrdem").value)||0,esgotado:$("pEsg").checked,ativo:$("pAtivo").checked};
+    const r=edit?await sb.from("produtos").update(row).eq("id",edit.id):await sb.from("produtos").insert(row);
+    if(r.error)throw r.error;
+    fechar();carregar();
+  }catch(err){show($("pErr"),"Erro ao salvar: "+(err.message||err))}
+  $("bSalvar").disabled=false;$("bSalvar").textContent="Salvar produto";
+});
+$("bExcluir").addEventListener("click",async()=>{
+  if(!edit||!confirm(`Excluir "${edit.nome}" de vez? Para só esconder do site, desmarque "Aparece no site".`))return;
+  const {error}=await sb.from("produtos").delete().eq("id",edit.id);
+  if(error)return show($("pErr"),"Erro: "+error.message);
+  fechar();carregar();
+});
+}
+</script>
+</body>
+</html>
