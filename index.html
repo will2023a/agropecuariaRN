@@ -5,7 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Agropecuária RN · Pet shop, agropecuária e veterinária</title>
 <meta name="description" content="Rações, saúde animal, acessórios e produtos agropecuários. Monte seu pedido e envie pelo WhatsApp. Atendimento veterinário na loja.">
-<link rel="icon" href="img/logo.jpg">
+<link rel="icon" href="img/logo-192.png">
+<link rel="apple-touch-icon" href="img/logo-192.png">
+<meta property="og:image" content="img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -36,7 +38,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:30;transition:background .3s,box
 nav.solid{background:#fffffff2;backdrop-filter:blur(12px);color:var(--ink);box-shadow:0 1px 0 var(--line)}
 nav .wrap{display:flex;align-items:center;gap:20px;height:76px}
 .logo{display:flex;align-items:center;gap:12px;text-decoration:none;font-family:Manrope;font-weight:800;font-size:19px;letter-spacing:-.02em}
-.logo img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+.logo img{width:50px;height:50px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #ffffff30}
 .logo small{display:block;font:500 11px Inter;letter-spacing:.16em;text-transform:uppercase;opacity:.65}
 nav .links{display:flex;gap:30px;margin-left:auto;font-size:15px;font-weight:500}
 nav .links a{text-decoration:none;opacity:.85}nav .links a:hover{opacity:1;color:var(--o)}
@@ -47,7 +49,7 @@ nav.solid .cartbtn{border-color:var(--line)}
 </style>
 <nav id="nav">
   <div class="wrap">
-    <a class="logo" href="#inicio"><img src="img/logo.jpg" alt=""><span>Agropecuária RN<small>Pet · Agro · Vet</small></span></a>
+    <a class="logo" href="#inicio"><img src="img/logo.png" alt=""><span>Agropecuária RN<small>Pet · Agro · Vet</small></span></a>
     <div class="links"><a href="#produtos">Produtos</a><a href="#categorias">Categorias</a><a href="#vet">Veterinária</a><a href="#contato">Contato</a></div>
     <button class="cartbtn" id="openCart" aria-label="Abrir pedido">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
@@ -82,29 +84,30 @@ nav.solid .cartbtn{border-color:var(--line)}
 .stats span{font-size:14px;color:#b9aca1}
 /* composição */
 .stage{position:relative;height:520px}
-.orb{position:absolute;left:50%;top:50%;width:300px;height:300px;margin:-150px 0 0 -150px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffffff26,#ffffff05 60%);border:1px solid #ffffff1f}
+.orb{position:absolute;left:50%;top:50%;width:330px;height:330px;margin:-165px 0 0 -165px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffffff26,#ffffff05 60%);border:1px solid #ffffff1f}
 .orb::after{content:"";position:absolute;inset:-34px;border-radius:50%;border:1px dashed #ffffff22;animation:spin 60s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-.orb img{position:absolute;inset:44px;width:calc(100% - 88px);height:calc(100% - 88px);border-radius:50%;object-fit:cover;box-shadow:0 30px 60px -20px #000}
+.orb img{position:absolute;inset:14px;width:calc(100% - 28px);height:calc(100% - 28px);border-radius:50%;object-fit:cover;box-shadow:0 30px 70px -20px #000,0 0 0 6px #ffffff14;animation:breathe 6s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.03)}}
 .glass{position:absolute;background:#ffffff12;border:1px solid #ffffff26;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:18px;padding:16px 18px;color:#fff;box-shadow:0 24px 50px -24px #000c;animation:float 7s ease-in-out infinite}
 .glass small{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#cbbdb1;margin-bottom:6px}
 .glass strong{display:block;font:700 16px Manrope}
-.g1{left:0;top:40px;width:250px}
+.g1{left:-10px;top:0;width:250px}
 .g1 .pr{display:flex;align-items:baseline;gap:10px;margin-top:8px}
 .g1 s{color:#b9aca1;font-size:14px}.g1 em{font:800 24px Manrope;font-style:normal;color:#ffb48a}
 .g1 .tg{position:absolute;top:-10px;right:14px;background:var(--o);font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px;letter-spacing:.06em}
-.g2{right:0;top:170px;width:240px;animation-delay:-2.5s}
+.g2{right:-10px;top:300px;width:240px;animation-delay:-2.5s}
 .g2 .msg{display:flex;gap:10px;align-items:center;margin-top:4px;font-size:14px;color:#eadfd6}
 .g2 .ic{width:36px;height:36px;border-radius:50%;background:var(--wa);display:grid;place-items:center;flex:none}
 .g2 .ok{color:#7be0a4;font-size:13px;margin-top:8px;display:flex;align-items:center;gap:6px}
-.g3{left:40px;bottom:20px;width:260px;animation-delay:-4.5s;display:flex;gap:14px;align-items:center}
+.g3{left:-10px;bottom:0;width:250px;animation-delay:-4.5s;display:flex;gap:14px;align-items:center}
 .g3 .ic{width:44px;height:44px;border-radius:12px;background:#ffffff1a;display:grid;place-items:center;flex:none}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
 .scrollcue{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);width:26px;height:42px;border:1.5px solid #ffffff55;border-radius:14px}
 .scrollcue::after{content:"";position:absolute;left:50%;top:8px;width:3px;height:8px;margin-left:-1.5px;border-radius:2px;background:#fff;animation:cue 1.8s ease-in-out infinite}
 @keyframes cue{0%{opacity:0;transform:translateY(0)}40%{opacity:1}100%{opacity:0;transform:translateY(14px)}}
-@media(max-width:960px){.hero{min-height:auto;padding:110px 0 70px}.hero .wrap{grid-template-columns:1fr}.stage{height:420px;max-width:520px;width:100%;margin:0 auto}.orb{width:240px;height:240px;margin:-120px 0 0 -120px}.scrollcue{display:none}}
-@media(max-width:520px){.stage{height:380px}.g1{width:210px;top:10px}.g2{width:200px;top:150px}.g3{left:0;width:230px}.stats{gap:24px}.stats b{font-size:24px}}
+@media(max-width:960px){.hero{min-height:auto;padding:110px 0 70px}.hero .wrap{grid-template-columns:1fr}.stage{height:460px;max-width:520px;width:100%;margin:0 auto}.orb{width:260px;height:260px;margin:-130px 0 0 -130px}.scrollcue{display:none}}
+@media(max-width:520px){.stage{height:440px}.orb{width:230px;height:230px;margin:-115px 0 0 -115px}.g1{width:200px;left:0;top:0;padding:12px 14px}.g2{display:none}.g3{left:auto;right:0;width:210px;padding:12px 14px}.stats{gap:24px}.stats b{font-size:24px}}
 </style>
 <header class="hero" id="inicio">
   <div class="aurora" aria-hidden="true"><span class="a1"></span><span class="a2"></span><span class="a3"></span></div>
@@ -126,7 +129,7 @@ nav.solid .cartbtn{border-color:var(--line)}
       </div>
     </div>
     <div class="stage" aria-hidden="true">
-      <div class="orb"><img src="img/logo.jpg" alt=""></div>
+      <div class="orb"><img src="img/logo.png" alt=""></div>
       <div class="glass g1"><span class="tg">OFERTA</span><small>Destaque da semana</small><strong id="ofNome">PremieR Cães Adultos</strong><div class="pr"><s id="ofDe"></s><em id="ofPor">Confira</em></div></div>
       <div class="glass g2"><small>Novo pedido</small>
         <div class="msg"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg></span>2x Ração · 1x Areia higiênica</div>
